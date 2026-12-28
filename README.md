@@ -24,7 +24,9 @@ python3 -m http.server 8000
 | Portfolio site | Live | <https://bashmohandes-ahmedgithubio.vercel.app> |
 
 Projects still being built are labelled "In development" on the page; only
-deployed products are presented as live.
+deployed products are presented as live. The category filters are plain
+buttons with `aria-pressed` state, and the number of visible projects is
+announced through a live region for screen-reader users.
 
 ## Contact
 
