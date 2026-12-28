@@ -6,7 +6,7 @@
 <title>Ahmed Farag — Project Showcase</title>
 <meta name="description" content="Selected software projects by Ahmed Farag: distributed telemetry, a double-entry payment ledger, and live web products.">
 <style>
-:root{--bg:#0d1117;--panel:#161b22;--text:#e6edf3;--muted:#9aa7b4;--accent:#58a6ff;--line:#30363d}
+:root{--bg:#171310;--panel:#221c16;--text:#f5ecdd;--muted:#c9b797;--accent:#e8a33d;--line:#3d2f21}
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 a{color:var(--accent)}header,main,footer{max-width:960px;margin:0 auto;padding:0 20px}
 header{padding:56px 20px 8px}h1{font-size:clamp(1.9rem,5vw,3rem);margin:.2em 0;line-height:1.15}
@@ -14,7 +14,7 @@ header{padding:56px 20px 8px}h1{font-size:clamp(1.9rem,5vw,3rem);margin:.2em 0;l
 .lede{color:var(--muted);max-width:44rem}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}
 .filters button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit}
-.filters button[aria-pressed="true"]{background:var(--accent);color:#08101f;border-color:var(--accent);font-weight:700}
+.filters button[aria-pressed="true"]{background:var(--accent);color:#241708;border-color:var(--accent);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;padding-bottom:40px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
 .card h2{margin:0 0 6px;font-size:1.25rem}.card p{color:var(--muted)}
@@ -38,6 +38,7 @@ footer{padding:28px 20px;color:var(--muted);border-top:1px solid var(--line)}
 <button type="button" data-filter="web" aria-pressed="false">Web</button>
 <button type="button" data-filter="live" aria-pressed="false">Live demo</button>
 </div>
+<p id="filterStatus" role="status" aria-live="polite" style="color:var(--muted);margin:0 0 12px"></p>
 <div class="grid" id="projects">
 <article class="card" data-kind="systems">
 <p class="status">In development</p>
@@ -82,10 +83,14 @@ LinkedIn: <a href="https://www.linkedin.com/in/ahmed-f-208266329/">ahmed-f-20826
     button.addEventListener("click", function () {
       var filter = button.getAttribute("data-filter");
       buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+      var visible = 0;
       cards.forEach(function (card) {
         var kinds = (card.getAttribute("data-kind") || "").split(" ");
         card.hidden = filter !== "all" && kinds.indexOf(filter) === -1;
+        if (!card.hidden) visible += 1;
       });
+      document.getElementById("filterStatus").textContent =
+        "Showing " + visible + " of " + cards.length + " projects";
     });
   });
 })();
